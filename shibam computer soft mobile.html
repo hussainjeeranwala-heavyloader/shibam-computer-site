@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shibaam Computer - IT Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+  --bg:#0a0e1a;--bg2:#111827;--bg3:#1a2235;--bg4:#1e293b;
+  --border:#2d3748;--border2:#374151;
+  --text:#f1f5f9;--text2:#94a3b8;--text3:#64748b;
+  --blue:#3b82f6;--blue2:#2563eb;--blue3:#1d4ed8;
+  --cyan:#06b6d4;--green:#10b981;--amber:#f59e0b;--red:#ef4444;--purple:#8b5cf6;
+  --card-bg:#111827;--card-border:#1e293b;
+  --sidebar-w:260px;--header-h:64px;
+  --radius:10px;--radius2:14px;
+  font-family:'DM Sans',sans-serif;
+}
+.light{
+  --bg:#f0f4ff;--bg2:#ffffff;--bg3:#f8fafc;--bg4:#e8edf5;
+  --border:#dde3ef;--border2:#c5cedf;
+  --text:#0f172a;--text2:#475569;--text3:#94a3b8;
+  --card-bg:#ffffff;--card-border:#e2e8f0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:var(--bg);color:var(--text)}
+body{display:flex;font-size:14px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+input,select,textarea{font-family:inherit;outline:none}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}
+
+/* SIDEBAR */
+#sidebar{
+  width:var(--sidebar-w);min-height:100vh;background:var(--bg2);
+  border-right:1px solid var(--border);display:flex;flex-direction:column;
+  position:fixed;left:0;top:0;z-index:100;transition:transform .3s;
+}
+.sidebar-logo{
+  padding:20px 24px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+}
+.logo-icon{
+  width:38px;height:38px;background:linear-gradient(135deg,var(--blue),var(--cyan));
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;color:#fff;
+}
+.logo-text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:var(--text)}
+.logo-sub{font-size:11px;color:var(--text3);font-weight:400}
+.sidebar-nav{flex:1;padding:16px 12px;overflow-y:auto}
+.nav-section{margin-bottom:24px}
+.nav-label{font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--text3);text-transform:uppercase;padding:0 12px;margin-bottom:8px}
+.nav-item{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;
+  border-radius:var(--radius);cursor:pointer;transition:all .15s;
+  color:var(--text2);font-weight:500;font-size:13.5px;margin-bottom:2px;
+}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:rgba(59,130,246,.15);color:var(--blue)}
+.nav-item .nav-icon{font-size:18px;min-width:20px;text-align:center}
+.nav-badge{
+  margin-left:auto;background:var(--red);color:#fff;
+  font-size:10px;font-weight:700;border-radius:20px;padding:2px 7px;
+}
+.sidebar-footer{padding:16px;border-top:1px solid var(--border)}
+.user-card{
+  display:flex;align-items:center;gap:10px;padding:10px;
+  background:var(--bg3);border-radius:var(--radius);cursor:pointer;
+}
+.avatar{
+  width:34px;height:34px;background:linear-gradient(135deg,var(--blue),var(--purple));
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:13px;color:#fff;min-width:34px;
+}
+.user-name{font-weight:600;font-size:13px}
+.user-role{font-size:11px;color:var(--text3)}
+
+/* MAIN */
+#main{margin-left:var(--sidebar-w);flex:1;min-height:100vh;display:flex;flex-direction:column}
+
+/* HEADER */
+#header{
+  height:var(--header-h);background:var(--bg2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 28px;gap:16px;position:sticky;top:0;z-index:50;
+}
+.header-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;flex:1}
+.header-actions{display:flex;align-items:center;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 16px;
+  border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;
+  transition:all .15s;border:1px solid transparent;
+}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue2)}
+.btn-secondary{background:var(--bg3);color:var(--text);border-color:var(--border)}
+.btn-secondary:hover{background:var(--bg4)}
+.btn-danger{background:rgba(239,68,68,.1);color:var(--red);border-color:rgba(239,68,68,.2)}
+.btn-danger:hover{background:rgba(239,68,68,.2)}
+.btn-success{background:rgba(16,185,129,.1);color:var(--green);border-color:rgba(16,185,129,.2)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.icon-btn{
+  width:36px;height:36px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .15s;font-size:16px;color:var(--text2);
+}
+.icon-btn:hover{background:var(--bg4);color:var(--text)}
+
+/* CONTENT */
+#content{flex:1;padding:28px;overflow-y:auto}
+.page{display:none}
+.page.active{display:block}
+
+/* CARDS */
+.card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius2);padding:20px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.card-title{font-weight:600;font-size:15px;color:var(--text)}
+.card-sub{font-size:12px;color:var(--text3);margin-top:2px}
+
+/* STAT CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
+.stat-card{
+  background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius2);
+  padding:20px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;top:0;right:0;width:80px;height:80px;
+  border-radius:50%;opacity:.08;transform:translate(20px,-20px);
+}
+.stat-card.blue::before{background:var(--blue)}
+.stat-card.green::before{background:var(--green)}
+.stat-card.amber::before{background:var(--amber)}
+.stat-card.purple::before{background:var(--purple)}
+.stat-card.red::before{background:var(--red)}
+.stat-card.cyan::before{background:var(--cyan)}
+.stat-icon{
+  width:40px;height:40px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:18px;
+}
+.stat-icon.blue{background:rgba(59,130,246,.15);color:var(--blue)}
+.stat-icon.green{background:rgba(16,185,129,.15);color:var(--green)}
+.stat-icon.amber{background:rgba(245,158,11,.15);color:var(--amber)}
+.stat-icon.purple{background:rgba(139,92,246,.15);color:var(--purple)}
+.stat-icon.red{background:rgba(239,68,68,.15);color:var(--red)}
+.stat-icon.cyan{background:rgba(6,182,212,.15);color:var(--cyan)}
+.stat-value{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:var(--text)}
+.stat-label{font-size:12px;color:var(--text3);font-weight:500}
+.stat-change{font-size:11px;font-weight:600;margin-left:auto}
+.stat-change.up{color:var(--green)}
+.stat-change.down{color:var(--red)}
+
+/* TABLES */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse}
+th{
+  background:var(--bg3);padding:11px 16px;text-align:left;
+  font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--text3);border-bottom:1px solid var(--border);white-space:nowrap;
+}
+td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg3)}
+.td-main{color:var(--text);font-weight:500}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-green{background:rgba(16,185,129,.12);color:var(--green)}
+.badge-red{background:rgba(239,68,68,.12);color:var(--red)}
+.badge-amber{background:rgba(245,158,11,.12);color:var(--amber)}
+.badge-blue{background:rgba(59,130,246,.12);color:var(--blue)}
+.badge-purple{background:rgba(139,92,246,.12);color:var(--purple)}
+.badge-cyan{background:rgba(6,182,212,.12);color:var(--cyan)}
+.badge-gray{background:rgba(100,116,139,.12);color:var(--text3)}
+.badge-new{background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(6,182,212,.15));color:var(--cyan);border:1px solid rgba(6,182,212,.3)}
+
+/* MODAL */
+#modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;
+  display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);
+}
+#modal-overlay.open{display:flex}
+.modal{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);
+  width:100%;max-width:640px;max-height:90vh;overflow-y:auto;
+}
+.modal-header{
+  padding:20px 24px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;background:var(--bg2);z-index:1;
+}
+.modal-title{font-weight:700;font-size:16px;font-family:'Space Grotesk',sans-serif}
+.modal-body{padding:24px}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+
+/* FORMS */
+.form-grid{display:grid;gap:16px}
+.form-grid-2{grid-template-columns:1fr 1fr}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.02em}
+.form-control{
+  padding:9px 12px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius);color:var(--text);font-size:13px;
+  transition:border-color .15s;width:100%;
+}
+.form-control:focus{border-color:var(--blue);background:var(--bg4)}
+.form-control::placeholder{color:var(--text3)}
+select.form-control{cursor:pointer}
+textarea.form-control{resize:vertical;min-height:80px}
+
+/* SEARCH */
+.search-wrap{position:relative}
+.search-input{
+  padding:9px 12px 9px 36px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius);color:var(--text);font-size:13px;width:100%;
+  transition:border-color .15s;
+}
+.search-input:focus{border-color:var(--blue)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:15px;pointer-events:none}
+
+/* DASHBOARD SPECIFIC */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.grid-3{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:20px}
+.activity-item{
+  display:flex;align-items:flex-start;gap:12px;padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.activity-item:last-child{border-bottom:none}
+.activity-dot{
+  width:8px;height:8px;border-radius:50%;margin-top:5px;min-width:8px;
+}
+.activity-text{font-size:13px;color:var(--text2)}
+.activity-text strong{color:var(--text);font-weight:500}
+.activity-time{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* NOTIFICATION */
+.notif-item{
+  display:flex;align-items:flex-start;gap:12px;padding:14px;
+  background:var(--bg3);border-radius:var(--radius);margin-bottom:10px;
+  border-left:3px solid transparent;
+}
+.notif-item.urgent{border-left-color:var(--red)}
+.notif-item.warning{border-left-color:var(--amber)}
+.notif-item.info{border-left-color:var(--blue)}
+.notif-icon{font-size:20px;min-width:24px}
+.notif-title{font-weight:600;font-size:13px;margin-bottom:3px}
+.notif-desc{font-size:12px;color:var(--text2)}
+
+/* TOPBAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.topbar-left{display:flex;flex-direction:column;gap:2px}
+.page-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:var(--text)}
+.page-sub{font-size:13px;color:var(--text3)}
+.topbar-actions{display:flex;gap:10px;align-items:center}
+
+/* TABS */
+.tabs{display:flex;gap:4px;margin-bottom:20px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:4px;width:fit-content}
+.tab{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .15s}
+.tab.active{background:var(--blue);color:#fff}
+.tab:hover:not(.active){background:var(--bg3);color:var(--text)}
+
+/* PROGRESS */
+.progress-bar{height:6px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;background:var(--blue);transition:width .4s}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:60px 20px;color:var(--text3)}
+.empty-icon{font-size:48px;margin-bottom:12px;opacity:.4}
+.empty-text{font-size:14px;margin-bottom:16px}
+
+/* TOOLTIP */
+.tooltip-wrap{position:relative}
+.tooltip-wrap:hover .tooltip{display:block}
+.tooltip{display:none;position:absolute;bottom:calc(100%+6px);left:50%;transform:translateX(-50%);background:#1e293b;color:#f1f5f9;padding:6px 10px;border-radius:6px;font-size:12px;white-space:nowrap;z-index:200;border:1px solid var(--border)}
+
+/* MENU TOGGLE */
+.menu-toggle{display:none;width:36px;height:36px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--text2)}
+
+/* QUICK ACTIONS */
+.quick-actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:24px}
+.qa-btn{
+  display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 12px;
+  background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius2);
+  cursor:pointer;transition:all .2s;text-align:center;
+}
+.qa-btn:hover{border-color:var(--blue);background:rgba(59,130,246,.05);transform:translateY(-2px)}
+.qa-icon{font-size:24px}
+.qa-label{font-size:12px;font-weight:500;color:var(--text2)}
+
+/* AMC EXPIRY */
+.expiry-bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.expiry-name{flex:1;font-size:13px;font-weight:500;color:var(--text)}
+.expiry-date{font-size:11px;color:var(--text3);min-width:80px;text-align:right}
+
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%)}
+  #sidebar.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .menu-toggle{display:flex}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .form-grid-2{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:500px){
+  .stats-grid{grid-template-columns:1fr}
+  #content{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">S</div>
+    <div>
+      <div class="logo-text">Shibaam Computer</div>
+      <div class="logo-sub">Complete IT Solutions</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-label">Overview</div>
+      <div class="nav-item active" onclick="navigate('dashboard')">
+        <span class="nav-icon">📊</span> Dashboard
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Management</div>
+      <div class="nav-item" onclick="navigate('companies')">
+        <span class="nav-icon">🏢</span> Companies
+      </div>
+      <div class="nav-item" onclick="navigate('computers')">
+        <span class="nav-icon">💻</span> Computers / Assets
+      </div>
+      <div class="nav-item" onclick="navigate('worklogs')">
+        <span class="nav-icon">🔧</span> Monthly Work Logs
+      </div>
+      <div class="nav-item" onclick="navigate('technicians')">
+        <span class="nav-icon">👷</span> Technicians
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Reports</div>
+      <div class="nav-item" onclick="navigate('reports')">
+        <span class="nav-icon">📋</span> Reports & Export
+      </div>
+      <div class="nav-item" onclick="navigate('notifications')">
+        <span class="nav-icon">🔔</span> Notifications
+        <span class="nav-badge" id="notif-count">0</span>
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">System</div>
+      <div class="nav-item" onclick="navigate('settings')">
+        <span class="nav-icon">⚙️</span> Settings
+      </div>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="avatar">AD</div>
+      <div>
+        <div class="user-name" id="sidebar-username">Admin</div>
+        <div class="user-role">Administrator</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main id="main">
+  <header id="header">
+    <div class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</div>
+    <div class="header-title" id="header-title">Dashboard</div>
+    <div class="header-actions">
+      <div class="icon-btn tooltip-wrap" onclick="toggleTheme()" title="Toggle Theme">🌙<span class="tooltip">Toggle Theme</span></div>
+      <div class="icon-btn tooltip-wrap" onclick="navigate('notifications')">🔔<span class="tooltip">Notifications</span></div>
+      <div class="btn btn-primary" onclick="openAddModal()">+ Add New</div>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="page active" id="page-dashboard">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="page-title">Welcome back, <span id="welcome-name">Admin</span> 👋</div>
+          <div class="page-sub" id="current-date"></div>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="dash-stats"></div>
+
+      <div class="quick-actions">
+        <div class="qa-btn" onclick="navigate('companies');openAddModal()"><span class="qa-icon">🏢</span><span class="qa-label">Add Company</span></div>
+        <div class="qa-btn" onclick="navigate('computers');openAddModal()"><span class="qa-icon">💻</span><span class="qa-label">Add Computer</span></div>
+        <div class="qa-btn" onclick="navigate('worklogs');openAddModal()"><span class="qa-icon">📝</span><span class="qa-label">Log Work</span></div>
+        <div class="qa-btn" onclick="navigate('technicians');openAddModal()"><span class="qa-icon">👷</span><span class="qa-label">Add Technician</span></div>
+        <div class="qa-btn" onclick="navigate('reports')"><span class="qa-icon">📊</span><span class="qa-label">View Reports</span></div>
+        <div class="qa-btn" onclick="navigate('notifications')"><span class="qa-icon">🔔</span><span class="qa-label">Alerts</span></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Monthly Activity</div>
+              <div class="card-sub">Work logs this year</div>
+            </div>
+          </div>
+          <div style="position:relative;height:220px">
+            <canvas id="chart-monthly" role="img" aria-label="Monthly work activity chart">Monthly work activity data.</canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Computer Status</div></div>
+          <div style="position:relative;height:220px">
+            <canvas id="chart-status" role="img" aria-label="Computer status distribution">Computer status chart.</canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Recent Activity</div></div>
+          <div id="dash-activity">
+            <div class="empty"><div class="empty-icon">📋</div><div class="empty-text">No recent activity</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">AMC Expiry Alert</div></div>
+          <div id="dash-amc">
+            <div class="empty"><div class="empty-icon">📅</div><div class="empty-text">No AMC records</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Recently Added Computers</div>
+          <div class="badge badge-new">✨ New Devices</div>
+        </div>
+        <div class="table-wrap" id="dash-new-pcs">
+          <div class="empty" style="padding:40px"><div class="empty-text">No computers added yet</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-companies">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="page-title">Company Management</div>
+          <div class="page-sub">Manage all your client companies</div>
+        </div>
+        <div class="topbar-actions">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="search-input" placeholder="Search companies..." oninput="filterCompanies(this.value)" style="width:220px">
+          </div>
+          <button class="btn btn-primary" onclick="openAddModal()">+ Add Company</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom:20px">
+        <div class="stat-card blue"><div class="stat-icon blue">🏢</div><div><div class="stat-value" id="co-total">0</div><div class="stat-label">Total Companies</div></div></div>
+        <div class="stat-card green"><div class="stat-icon green">✅</div><div><div class="stat-value" id="co-active">0</div><div class="stat-label">Active</div></div></div>
+        <div class="stat-card red"><div class="stat-icon red">❌</div><div><div class="stat-value" id="co-inactive">0</div><div class="stat-label">Inactive</div></div></div>
+        <div class="stat-card amber"><div class="stat-icon amber">⏳</div><div><div class="stat-value" id="co-expiring">0</div><div class="stat-label">AMC Expiring Soon</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th><th>Contact</th><th>Phone</th><th>Email</th>
+                <th>PCs</th><th>AMC End</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="companies-table"><tr><td colspan="8"><div class="empty" style="padding:40px"><div class="empty-icon">🏢</div><div class="empty-text">No companies yet. Click "Add Company" to get started.</div></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-computers">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="page-title">Computer Assets</div>
+          <div class="page-sub">Full inventory of all managed computers</div>
+        </div>
+        <div class="topbar-actions">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="search-input" placeholder="Search computers..." oninput="filterComputers(this.value)" style="width:200px">
+          </div>
+          <select class="form-control" onchange="filterComputersByCompany(this.value)" style="width:160px" id="pc-company-filter">
+            <option value="">All Companies</option>
+          </select>
+          <select class="form-control" onchange="filterComputersByStatus(this.value)" style="width:140px">
+            <option value="">All Status</option>
+            <option>Active</option><option>Inactive</option><option>Under Repair</option><option>Retired</option>
+          </select>
+          <button class="btn btn-primary" onclick="openAddModal()">+ Add Computer</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom:20px">
+        <div class="stat-card blue"><div class="stat-icon blue">💻</div><div><div class="stat-value" id="pc-total">0</div><div class="stat-label">Total Computers</div></div></div>
+        <div class="stat-card green"><div class="stat-icon green">✅</div><div><div class="stat-value" id="pc-active">0</div><div class="stat-label">Active</div></div></div>
+        <div class="stat-card amber"><div class="stat-icon amber">🔧</div><div><div class="stat-value" id="pc-repair">0</div><div class="stat-label">Under Repair</div></div></div>
+        <div class="stat-card cyan"><div class="stat-icon cyan">✨</div><div><div class="stat-value" id="pc-new">0</div><div class="stat-label">New This Month</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">All Computers</div>
+          <button class="btn btn-secondary btn-sm" onclick="exportComputersCSV()">📥 Export CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Computer</th><th>Company</th><th>User</th><th>Dept</th>
+                <th>OS</th><th>RAM</th><th>IP Address</th><th>Antivirus</th>
+                <th>Warranty</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="computers-table"><tr><td colspan="11"><div class="empty" style="padding:40px"><div class="empty-icon">💻</div><div class="empty-text">No computers yet. Click "Add Computer" to begin.</div></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-worklogs">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="page-title">Monthly Work Logs</div>
+          <div class="page-sub">Track all maintenance and service work</div>
+        </div>
+        <div class="topbar-actions">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="search-input" placeholder="Search logs..." oninput="filterLogs(this.value)" style="width:200px">
+          </div>
+          <select class="form-control" onchange="filterLogsByMonth(this.value)" style="width:150px" id="log-month-filter">
+            <option value="">All Months</option>
+          </select>
+          <select class="form-control" onchange="filterLogsByCompany(this.value)" style="width:160px" id="log-company-filter">
+            <option value="">All Companies</option>
+          </select>
+          <button class="btn btn-primary" onclick="openAddModal()">+ Log Work</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom:20px">
+        <div class="stat-card blue"><div class="stat-icon blue">📝</div><div><div class="stat-value" id="log-total">0</div><div class="stat-label">Total Logs</div></div></div>
+        <div class="stat-card green"><div class="stat-icon green">✅</div><div><div class="stat-value" id="log-this-month">0</div><div class="stat-label">This Month</div></div></div>
+        <div class="stat-card purple"><div class="stat-icon purple">⏱️</div><div><div class="stat-value" id="log-hours">0h</div><div class="stat-label">Hours This Month</div></div></div>
+        <div class="stat-card amber"><div class="stat-icon amber">🦠</div><div><div class="stat-value" id="log-virus">0</div><div class="stat-label">Virus Removals</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Work Log Entries</div>
+          <button class="btn btn-secondary btn-sm" onclick="exportLogsCSV()">📥 Export CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th><th>Technician</th><th>Company</th><th>Computer</th>
+                <th>Work Done</th><th>Time</th><th>Virus</th><th>Backup</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="logs-table"><tr><td colspan="9"><div class="empty" style="padding:40px"><div class="empty-icon">🔧</div><div class="empty-text">No work logs yet. Click "Log Work" to add a record.</div></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-technicians">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="page-title">Technician Management</div>
+          <div class="page-sub">Manage your IT support team</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" onclick="openAddModal()">+ Add Technician</button>
+        </div>
+      </div>
+      <div id="techs-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+        <div class="card" style="text-align:center;padding:40px">
+          <div class="empty-icon">👷</div>
+          <div class="empty-text" style="color:var(--text3)">No technicians yet. Click "Add Technician" to start.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-reports">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="page-title">Reports & Analytics</div>
+          <div class="page-sub">Generate and export detailed reports</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" onclick="generateFullReport()">📄 Print Full Report</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Work by Company</div></div>
+          <div style="position:relative;height:250px">
+            <canvas id="chart-company" role="img" aria-label="Work logs per company">Company work distribution.</canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Work by Technician</div></div>
+          <div style="position:relative;height:250px">
+            <canvas id="chart-tech" role="img" aria-label="Work done per technician">Technician performance chart.</canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div><div class="card-title">AMC Expiry Report</div><div class="card-sub">Companies with expiring AMC</div></div>
+            <button class="btn btn-secondary btn-sm" onclick="exportAMCReport()">Export</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Company</th><th>Contact</th><th>AMC End</th><th>Days Left</th><th>Status</th></tr></thead>
+              <tbody id="amc-table"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div><div class="card-title">Warranty Expiry Report</div><div class="card-sub">Computers with expiring warranty</div></div>
+            <button class="btn btn-secondary btn-sm" onclick="exportWarrantyReport()">Export</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Computer</th><th>Company</th><th>Warranty End</th><th>Days Left</th><th>Status</th></tr></thead>
+              <tbody id="warranty-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Monthly Summary</div>
+          <button class="btn btn-secondary btn-sm" onclick="exportSummaryCSV()">📥 Export CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Month</th><th>Total Jobs</th><th>Companies Served</th><th>Hours</th><th>Virus Removals</th><th>New PCs</th></tr></thead>
+            <tbody id="summary-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-notifications">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="page-title">Notifications & Alerts</div>
+          <div class="page-sub">System alerts and reminders</div>
+        </div>
+      </div>
+      <div id="notifications-list"></div>
+    </div>
+
+    <div class="page" id="page-settings">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="page-title">Settings</div>
+          <div class="page-sub">Customize your system</div>
+        </div>
+      </div>
+      <div style="max-width:600px">
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-header"><div class="card-title">Company Profile</div></div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Your Company Name</label><input class="form-control" id="set-company" placeholder="e.g. Shibaam Computer LLC"></div>
+            <div class="form-group"><label class="form-label">Admin Name</label><input class="form-control" id="set-name" placeholder="Your name"></div>
+            <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="set-phone" placeholder="+971 ..."></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-control" id="set-email" type="email" placeholder="admin@shibaamcomputers.com"></div>
+          </div>
+          <div style="margin-top:16px"><button class="btn btn-primary" onclick="saveSettings()">Save Settings</button></div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-header"><div class="card-title">Data Management</div></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-secondary" onclick="exportAllData()">📥 Export All Data</button>
+            <button class="btn btn-secondary" onclick="importData()">📤 Import Data</button>
+            <button class="btn btn-danger" onclick="clearAllData()">🗑️ Clear All Data</button>
+          </div>
+          <input type="file" id="import-file" accept=".json" style="display:none" onchange="handleImport(this)">
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">About</div></div>
+          <div style="color:var(--text2);font-size:13px;line-height:2">
+            <div><strong>System:</strong> Shibaam Computer IT Tracker v1.0</div>
+            <div><strong>Data Storage:</strong> Browser Local Storage (your laptop only)</div>
+            <div><strong>Export:</strong> CSV format supported</div>
+            <div style="margin-top:12px;padding:12px;background:rgba(59,130,246,.08);border-radius:8px;border:1px solid rgba(59,130,246,.2)">
+              💡 <strong>Tip:</strong> Regularly export your data using "Export All Data" to keep a backup.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div></main>
+
+<div id="modal-overlay">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Add New</div>
+      <div class="icon-btn" onclick="closeModal()">✕</div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="modal-save-btn" onclick="saveModal()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" style="position:fixed;bottom:24px;right:24px;background:#1e293b;color:#f1f5f9;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:500;z-index:2000;display:none;border:1px solid #2d3748;box-shadow:0 8px 24px rgba(0,0,0,.4)"></div>
+
+<script>
+// ======== DATA STORE ========
+let DB = {
+  companies:[],computers:[],worklogs:[],technicians:[],settings:{name:'Admin',company:'Shibaam Computer LLC',phone:'+971 4 234 7051',email:'support@shibaamcomputers.com'},
+  _id:()=>Date.now().toString(36)+Math.random().toString(36).slice(2)
+};
+function loadDB(){try{const s=localStorage.getItem('techtrack_db');if(s)DB={...DB,...JSON.parse(s)}}catch(e){}}
+function saveDB(){localStorage.setItem('techtrack_db',JSON.stringify(DB))}
+loadDB();
+
+// ======== NAV ========
+let currentPage='dashboard';
+let currentModal='';
+let editingId=null;
+let filterQuery='';
+let filterCompany2='';
+let filterStatus='';
+
+function navigate(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(x=>{if(x.textContent.toLowerCase().includes(p.replace('-',' ')))x.classList.add('active')});
+  currentPage=p;
+  const titles={dashboard:'Dashboard',companies:'Company Management',computers:'Computer Assets',worklogs:'Monthly Work Logs',technicians:'Technician Management',reports:'Reports & Analytics',notifications:'Notifications & Alerts',settings:'Settings'};
+  document.getElementById('header-title').textContent=titles[p]||p;
+  if(p==='dashboard')renderDashboard();
+  if(p==='companies')renderCompanies();
+  if(p==='computers')renderComputers();
+  if(p==='worklogs')renderLogs();
+  if(p==='technicians')renderTechnicians();
+  if(p==='reports')renderReports();
+  if(p==='notifications')renderNotifications();
+  if(p==='settings')loadSettings();
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+// ======== MODAL ========
+function openAddModal(){editingId=null;openModalFor(currentPage)}
+function openModalFor(p,id=null){
+  editingId=id;
+  const modalDefs={
+    companies:{title:id?'Edit Company':'Add Company',body:companyForm,save:saveCompany},
+    computers:{title:id?'Edit Computer':'Add Computer',body:computerForm,save:saveComputer},
+    worklogs:{title:id?'Edit Work Log':'Log New Work',body:logForm,save:saveLog},
+    technicians:{title:id?'Edit Technician':'Add Technician',body:techForm,save:saveTech},
+  };
+  const def=modalDefs[p];
+  if(!def)return;
+  document.getElementById('modal-title').textContent=def.title;
+  document.getElementById('modal-body').innerHTML=def.body(id);
+  currentModal=p;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');editingId=null}
+function saveModal(){
+  const actions={companies:saveCompany,computers:saveComputer,worklogs:saveLog,technicians:saveTech};
+  if(actions[currentModal])actions[currentModal]();
+}
+document.getElementById('modal-overlay').addEventListener('click',function(e){if(e.target===this)closeModal()})
+
+// ======== TOAST ========
+function toast(msg,type='success'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.display='block';
+  t.style.borderLeft='3px solid '+(type==='error'?'var(--red)':type==='warning'?'var(--amber)':'var(--green)');
+  setTimeout(()=>t.style.display='none',3000);
+}
+
+// ======== COMPANY FORM ========
+function companyForm(id){
+  const d=id?DB.companies.find(x=>x.id===id):{};
+  const co=d||{};
+  return `<div class="form-grid form-grid-2">
+    <div class="form-group"><label class="form-label">Company Name *</label><input class="form-control" id="f-name" value="${co.name||''}" placeholder="e.g. ABC Corp"></div>
+    <div class="form-group"><label class="form-label">Contact Person</label><input class="form-control" id="f-contact" value="${co.contact||''}" placeholder="Contact name"></div>
+    <div class="form-group"><label class="form-label">Phone Number</label><input class="form-control" id="f-phone" value="${co.phone||''}" placeholder="+971 ..."></div>
+    <div class="form-group"><label class="form-label">Email</label><input class="form-control" id="f-email" type="email" value="${co.email||''}" placeholder="email@company.com"></div>
+    <div class="form-group" style="grid-column:1/-1"><label class="form-label">Office Address</label><input class="form-control" id="f-address" value="${co.address||''}" placeholder="Full address"></div>
+    <div class="form-group"><label class="form-label">AMC Start Date</label><input class="form-control" id="f-amc-start" type="date" value="${co.amcStart||''}"></div>
+    <div class="form-group"><label class="form-label">AMC End Date</label><input class="form-control" id="f-amc-end" type="date" value="${co.amcEnd||''}"></div>
+    <div class="form-group"><label class="form-label">Status</label>
+      <select class="form-control" id="f-status">
+        <option ${(co.status||'Active')==='Active'?'selected':''}>Active</option>
+        <option ${co.status==='Inactive'?'selected':''}>Inactive</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">Number of PCs</label><input class="form-control" id="f-pcs" type="number" value="${co.pcs||0}" min="0"></div>
+    <div class="form-group" style="grid-column:1/-1"><label class="form-label">Notes</label><textarea class="form-control" id="f-notes">${co.notes||''}</textarea></div>
+  </div>`;
+}
+function saveCompany(){
+  const name=document.getElementById('f-name')?.value.trim();
+  if(!name){toast('Company name is required','error');return}
+  const obj={
+    id:editingId||DB._id(),name,
+    contact:v('f-contact'),phone:v('f-phone'),email:v('f-email'),
+    address:v('f-address'),amcStart:v('f-amc-start'),amcEnd:v('f-amc-end'),
+    status:v('f-status'),pcs:parseInt(v('f-pcs'))||0,notes:v('f-notes'),
+    createdAt:editingId?undefined:new Date().toISOString(),
+  };
+  if(editingId){
+    const i=DB.companies.findIndex(x=>x.id===editingId);
+    if(i>=0){obj.createdAt=DB.companies[i].createdAt;DB.companies[i]=obj}
+  } else {
+    obj.createdAt=new Date().toISOString();
+    DB.companies.push(obj);
+  }
+  saveDB();closeModal();renderCompanies();toast(editingId?'Company updated!':'Company added!');
+  updateNotifCount();
+}
+
+// ======== COMPUTER FORM ========
+function computerForm(id){
+  const d=id?DB.computers.find(x=>x.id===id):{};
+  const co=d||{};
+  const coOpts=DB.companies.map(c=>`<option value="${c.name}" ${co.company===c.name?'selected':''}>${c.name}</option>`).join('');
+  return `<div class="form-grid form-grid-2">
+    <div class="form-group"><label class="form-label">Computer Name *</label><input class="form-control" id="f-pcname" value="${co.pcname||''}" placeholder="e.g. PC-001"></div>
+    <div class="form-group"><label class="form-label">Company *</label><select class="form-control" id="f-company"><option value="">Select Company</option>${coOpts}</select></div>
+    <div class="form-group"><label class="form-label">User Name</label><input class="form-control" id="f-username" value="${co.username||''}" placeholder="Assigned user"></div>
+    <div class="form-group"><label class="form-label">Department</label><input class="form-control" id="f-dept" value="${co.dept||''}" placeholder="e.g. Finance"></div>
+    <div class="form-group"><label class="form-label">Serial Number</label><input class="form-control" id="f-serial" value="${co.serial||''}" placeholder="Serial number"></div>
+    <div class="form-group"><label class="form-label">Asset Tag</label><input class="form-control" id="f-asset" value="${co.asset||''}" placeholder="Asset tag"></div>
+    <div class="form-group"><label class="form-label">Processor</label><input class="form-control" id="f-cpu" value="${co.cpu||''}" placeholder="e.g. Intel i5-10th Gen"></div>
+    <div class="form-group"><label class="form-label">RAM</label><input class="form-control" id="f-ram" value="${co.ram||''}" placeholder="e.g. 8GB"></div>
+    <div class="form-group"><label class="form-label">Storage</label><input class="form-control" id="f-storage" value="${co.storage||''}" placeholder="e.g. 500GB SSD"></div>
+    <div class="form-group"><label class="form-label">Operating System</label><select class="form-control" id="f-os">
+      <option ${co.os==='Windows 11'?'selected':''}>Windows 11</option>
+      <option ${co.os==='Windows 10'?'selected':''}>Windows 10</option>
+      <option ${co.os==='Windows 7'?'selected':''}>Windows 7</option>
+      <option ${co.os==='macOS'?'selected':''}>macOS</option>
+      <option ${co.os==='Ubuntu'?'selected':''}>Ubuntu</option>
+      <option ${co.os==='Other'?'selected':''}>Other</option>
+    </select></div>
+    <div class="form-group"><label class="form-label">IP Address</label><input class="form-control" id="f-ip" value="${co.ip||''}" placeholder="192.168.1.x"></div>
+    <div class="form-group"><label class="form-label">MAC Address</label><input class="form-control" id="f-mac" value="${co.mac||''}" placeholder="XX:XX:XX:XX:XX:XX"></div>
+    <div class="form-group"><label class="form-label">Antivirus Status</label><select class="form-control" id="f-av">
+      <option ${(co.av||'Active')==='Active'?'selected':''}>Active</option>
+      <option ${co.av==='Expired'?'selected':''}>Expired</option>
+      <option ${co.av==='Not Installed'?'selected':''}>Not Installed</option>
+    </select></div>
+    <div class="form-group"><label class="form-label">Purchase Date</label><input class="form-control" id="f-purchase" type="date" value="${co.purchase||''}"></div>
+    <div class="form-group"><label class="form-label">Warranty Expiry</label><input class="form-control" id="f-warranty" type="date" value="${co.warranty||''}"></div>
+    <div class="form-group"><label class="form-label">Location</label><input class="form-control" id="f-location" value="${co.location||''}" placeholder="e.g. 2nd Floor, Room 201"></div>
+    <div class="form-group"><label class="form-label">Status</label><select class="form-control" id="f-status">
+      <option ${(co.status||'Active')==='Active'?'selected':''}>Active</option>
+      <option ${co.status==='Inactive'?'selected':''}>Inactive</option>
+      <option ${co.status==='Under Repair'?'selected':''}>Under Repair</option>
+      <option ${co.status==='Retired'?'selected':''}>Retired</option>
+    </select></div>
+    <div class="form-group" style="grid-column:1/-1"><label class="form-label">Notes</label><textarea class="form-control" id="f-notes">${co.notes||''}</textarea></div>
+  </div>`;
+}
+function saveComputer(){
+  const pcname=document.getElementById('f-pcname')?.value.trim();
+  const company=document.getElementById('f-company')?.value;
+  if(!pcname){toast('Computer name is required','error');return}
+  const obj={
+    id:editingId||DB._id(),pcname,company,
+    username:v('f-username'),dept:v('f-dept'),serial:v('f-serial'),asset:v('f-asset'),
+    cpu:v('f-cpu'),ram:v('f-ram'),storage:v('f-storage'),os:v('f-os'),
+    ip:v('f-ip'),mac:v('f-mac'),av:v('f-av'),
+    purchase:v('f-purchase'),warranty:v('f-warranty'),
+    location:v('f-location'),status:v('f-status'),notes:v('f-notes'),
+  };
+  if(editingId){
+    const i=DB.computers.findIndex(x=>x.id===editingId);
+    if(i>=0){obj.createdAt=DB.computers[i].createdAt;DB.computers[i]=obj}
+  } else {
+    obj.createdAt=new Date().toISOString();
+    DB.computers.push(obj);
+  }
+  saveDB();closeModal();renderComputers();toast(editingId?'Computer updated!':'Computer added!');
+  updateNotifCount();
+}
+
+// ======== LOG FORM ========
+function logForm(id){
+  const d=id?DB.worklogs.find(x=>x.id===id):{};
+  const co=d||{};
+  const coOpts=DB.companies.map(c=>`<option value="${c.name}" ${co.company===c.name?'selected':''}>${c.name}</option>`).join('');
+  const techOpts=DB.technicians.map(t=>`<option value="${t.name}" ${co.technician===t.name?'selected':''}>${t.name}</option>`).join('');
+  const today=new Date().toISOString().split('T')[0];
+  return `<div class="form-grid form-grid-2">
+    <div class="form-group"><label class="form-label">Date *</label><input class="form-control" id="f-date" type="date" value="${co.date||today}"></div>
+    <div class="form-group"><label class="form-label">Technician *</label><select class="form-control" id="f-tech"><option value="">Select Technician</option>${techOpts}</select></div>
+    <div class="form-group"><label class="form-label">Company *</label><select class="form-control" id="f-company" onchange="updatePCOptions(this.value)"><option value="">Select Company</option>${coOpts}</select></div>
+    <div class="form-group"><label class="form-label">Computer / PC</label><select class="form-control" id="f-pc"><option value="">Select PC</option></select></div>
+    <div class="form-group" style="grid-column:1/-1"><label class="form-label">Problem Description</label><textarea class="form-control" id="f-problem" placeholder="Describe the issue reported...">${co.problem||''}</textarea></div>
+    <div class="form-group" style="grid-column:1/-1"><label class="form-label">Work Completed *</label><textarea class="form-control" id="f-work" placeholder="What was done to resolve the issue...">${co.work||''}</textarea></div>
+    <div class="form-group"><label class="form-label">Parts Replaced</label><input class="form-control" id="f-parts" value="${co.parts||''}" placeholder="e.g. Hard Drive, RAM"></div>
+    <div class="form-group"><label class="form-label">Software Installed</label><input class="form-control" id="f-software" value="${co.software||''}" placeholder="e.g. Office 2021, Antivirus"></div>
+    <div class="form-group"><label class="form-label">Time Spent (hours)</label><input class="form-control" id="f-time" type="number" step="0.5" value="${co.timeSpent||1}" min="0.5"></div>
+    <div class="form-group"><label class="form-label">Service Type</label><select class="form-control" id="f-type">
+      <option ${(co.type||'Maintenance')==='Maintenance'?'selected':''}>Maintenance (AMC)</option>
+      <option ${co.type==='Networking & Cabling'?'selected':''}>Networking & Cabling</option>
+      <option ${co.type==='CCTV & Surveillance'?'selected':''}>CCTV & Surveillance</option>
+      <option ${co.type==='IP Telephony & PABX'?'selected':''}>IP Telephony & PABX</option>
+      <option ${co.type==='Firewall & Security'?'selected':''}>Firewall & Security</option>
+      <option ${co.type==='Cloud Server & VPN'?'selected':''}>Cloud Server & VPN</option>
+      <option ${co.type==='Hardware & Workstation'?'selected':''}>Hardware & Workstation</option>
+      <option ${co.type==='Virus Removal'?'selected':''}>Virus Removal</option>
+      <option ${co.type==='Other'?'selected':''}>Other</option>
+    </select></div>
+    <div class="form-group"><label class="form-label">Backup Done?</label><select class="form-control" id="f-backup">
+      <option ${(co.backup||'No')==='No'?'selected':''}>No</option>
+      <option ${co.backup==='Yes'?'selected':''}>Yes</option>
+    </select></div>
+    <div class="form-group"><label class="form-label">Virus Removed?</label><select class="form-control" id="f-virus">
+      <option ${(co.virus||'No')==='No'?'selected':''}>No</option>
+      <option ${co.virus==='Yes'?'selected':''}>Yes</option>
+    </select></div>
+    <div class="form-group" style="grid-column:1/-1"><label class="form-label">Notes / Recommendations</label><textarea class="form-control" id="f-notes">${co.notes||''}</textarea></div>
+  </div>
+  <script>
+    if(${JSON.stringify(co.company||'')}) {
+      document.getElementById('f-company').value=${JSON.stringify(co.company||'')};
+      updatePCOptions(${JSON.stringify(co.company||'')}, ${JSON.stringify(co.pc||'')});
+    }
+    if(${JSON.stringify(co.technician||'')}) document.getElementById('f-tech').value=${JSON.stringify(co.technician||'')};
+  <\/script>`;
+}
+function updatePCOptions(company,selectedPC=''){
+  const sel=document.getElementById('f-pc');
+  if(!sel)return;
+  const pcs=DB.computers.filter(x=>x.company===company);
+  sel.innerHTML='<option value="">Select PC</option>'+pcs.map(p=>`<option value="${p.pcname}" ${p.pcname===selectedPC?'selected':''}>${p.pcname} (${p.username||'No user'})</option>`).join('');
+}
+function saveLog(){
+  const date=v('f-date'),tech=v('f-tech'),company=v('f-company'),work=v('f-work');
+  if(!date||!work){toast('Date and Work Completed are required','error');return}
+  const obj={
+    id:editingId||DB._id(),date,technician:tech,company,pc:v('f-pc'),
+    problem:v('f-problem'),work,parts:v('f-parts'),software:v('f-software'),
+    timeSpent:parseFloat(v('f-time'))||1,type:v('f-type'),
+    backup:v('f-backup'),virus:v('f-virus'),notes:v('f-notes'),
+    createdAt:editingId?undefined:new Date().toISOString(),
+  };
+  if(editingId){
+    const i=DB.worklogs.findIndex(x=>x.id===editingId);
+    if(i>=0){obj.createdAt=DB.worklogs[i].createdAt;DB.worklogs[i]=obj}
+  } else {
+    obj.createdAt=new Date().toISOString();
+    DB.worklogs.push(obj);
+  }
+  saveDB();closeModal();renderLogs();toast(editingId?'Log updated!':'Work logged successfully!');
+}
+
+// ======== TECH FORM ========
+function techForm(id){
+  const d=id?DB.technicians.find(x=>x.id===id):{};
+  const t=d||{};
+  return `<div class="form-grid form-grid-2">
+    <div class="form-group"><label class="form-label">Full Name *</label><input class="form-control" id="f-name" value="${t.name||''}" placeholder="Technician name"></div>
+    <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="f-phone" value="${t.phone||''}" placeholder="+971 ..."></div>
+    <div class="form-group"><label class="form-label">Email</label><input class="form-control" id="f-email" value="${t.email||''}" placeholder="tech@company.com"></div>
+    <div class="form-group"><label class="form-label">Role</label><select class="form-control" id="f-role">
+      <option ${(t.role||'Technician')==='Technician'?'selected':''}>Technician</option>
+      <option ${t.role==='Senior Technician'?'selected':''}>Senior Technician</option>
+      <option ${t.role==='Network Engineer'?'selected':''}>Network Engineer</option>
+      <option ${t.role==='IT Manager'?'selected':''}>IT Manager</option>
+    </select></div>
+    <div class="form-group"><label class="form-label">Specialization</label><input class="form-control" id="f-spec" value="${t.spec||''}" placeholder="e.g. Networking, Hardware"></div>
+    <div class="form-group"><label class="form-label">Join Date</label><input class="form-control" id="f-join" type="date" value="${t.join||''}"></div>
+    <div class="form-group" style="grid-column:1/-1"><label class="form-label">Notes</label><textarea class="form-control" id="f-notes">${t.notes||''}</textarea></div>
+  </div>`;
+}
+function saveTech(){
+  const name=document.getElementById('f-name')?.value.trim();
+  if(!name){toast('Name is required','error');return}
+  const obj={
+    id:editingId||DB._id(),name,phone:v('f-phone'),email:v('f-email'),
+    role:v('f-role'),spec:v('f-spec'),join:v('f-join'),notes:v('f-notes'),
+  };
+  if(editingId){const i=DB.technicians.findIndex(x=>x.id===editingId);if(i>=0)DB.technicians[i]=obj}
+  else DB.technicians.push(obj);
+  saveDB();closeModal();renderTechnicians();toast(editingId?'Technician updated!':'Technician added!');
+}
+
+function v(id){const el=document.getElementById(id);return el?el.value.trim():''}
+
+// ======== RENDER COMPANIES ========
+let filteredCompanies=[];
+function renderCompanies(data){
+  if(!data)data=DB.companies;
+  filteredCompanies=data;
+  const active=data.filter(x=>x.status==='Active').length;
+  const inactive=data.filter(x=>x.status==='Inactive').length;
+  const now=new Date();
+  const expiring=data.filter(x=>{
+    if(!x.amcEnd)return false;
+    const d=(new Date(x.amcEnd)-now)/864e5;
+    return d>=0&&d<=30;
+  }).length;
+  document.getElementById('co-total').textContent=data.length;
+  document.getElementById('co-active').textContent=active;
+  document.getElementById('co-inactive').textContent=inactive;
+  document.getElementById('co-expiring').textContent=expiring;
+  const tb=document.getElementById('companies-table');
+  if(!data.length){tb.innerHTML='<tr><td colspan="8"><div class="empty" style="padding:40px"><div class="empty-icon">🏢</div><div class="empty-text">No companies found.</div></div></td></tr>';return}
+  tb.innerHTML=data.map(c=>{
+    const days=c.amcEnd?Math.ceil((new Date(c.amcEnd)-new Date())/864e5):null;
+    const amcBadge=days===null?'<span class="badge badge-gray">—</span>':
+      days<0?`<span class="badge badge-red">Expired</span>`:
+      days<30?`<span class="badge badge-amber">${days}d left</span>`:
+      `<span class="badge badge-green">${formatDate(c.amcEnd)}</span>`;
+    return `<tr>
+      <td><div class="td-main">${c.name}</div><div style="font-size:11px;color:var(--text3)">${c.address||'No address'}</div></td>
+      <td>${c.contact||'—'}</td>
+      <td>${c.phone||'—'}</td>
+      <td style="font-size:12px;color:var(--blue)">${c.email||'—'}</td>
+      <td><span class="badge badge-blue">${c.pcs||0}</span></td>
+      <td>${amcBadge}</td>
+      <td><span class="badge ${c.status==='Active'?'badge-green':'badge-red'}">${c.status||'Active'}</span></td>
+      <td><div style="display:flex;gap:6px">
+        <button class="btn btn-secondary btn-sm" onclick="openModalFor('companies','${c.id}')">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteItem('companies','${c.id}')">🗑️</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+function filterCompanies(q){renderCompanies(DB.companies.filter(c=>JSON.stringify(c).toLowerCase().includes(q.toLowerCase())))}
+
+// ======== RENDER COMPUTERS ========
+function renderComputers(data){
+  if(!data)data=DB.computers;
+  const now=new Date();
+  document.getElementById('pc-total').textContent=data.length;
+  document.getElementById('pc-active').textContent=data.filter(x=>x.status==='Active').length;
+  document.getElementById('pc-repair').textContent=data.filter(x=>x.status==='Under Repair').length;
+  const thisMonth=now.getFullYear()+'-'+(now.getMonth()+1).toString().padStart(2,'0');
+  document.getElementById('pc-new').textContent=data.filter(x=>x.createdAt&&x.createdAt.startsWith(thisMonth)).length;
+  
+  // Populate filter
+  const cf=document.getElementById('pc-company-filter');
+  if(cf){const cur=cf.value;cf.innerHTML='<option value="">All Companies</option>'+DB.companies.map(c=>`<option value="${c.name}">${c.name}</option>`).join('');cf.value=cur}
+  
+  const tb=document.getElementById('computers-table');
+  if(!data.length){tb.innerHTML='<tr><td colspan="11"><div class="empty" style="padding:40px"><div class="empty-icon">💻</div><div class="empty-text">No computers found.</div></div></td></tr>';return}
+  const nowMs=now.getTime();
+  tb.innerHTML=data.map(c=>{
+    const isNew=c.createdAt&&(nowMs-new Date(c.createdAt).getTime())<7*864e5*1000;
+    const wDays=c.warranty?Math.ceil((new Date(c.warranty)-now)/864e5):null;
+    const wBadge=wDays===null?'—':wDays<0?'<span class="badge badge-red">Expired</span>':wDays<90?`<span class="badge badge-amber">${wDays}d</span>`:`<span class="badge badge-green">${formatDate(c.warranty)}</span>`;
+    return `<tr>
+      <td><div class="td-main" style="display:flex;align-items:center;gap:6px">${isNew?'<span class="badge badge-new">NEW</span>':''} ${c.pcname}</div><div style="font-size:11px;color:var(--text3)">${c.serial||'No SN'}</div></td>
+      <td>${c.company||'—'}</td>
+      <td>${c.username||'—'}</td>
+      <td>${c.dept||'—'}</td>
+      <td><span class="badge badge-blue">${c.os||'—'}</span></td>
+      <td>${c.ram||'—'}</td>
+      <td style="font-family:monospace;font-size:12px">${c.ip||'—'}</td>
+      <td><span class="badge ${c.av==='Active'?'badge-green':c.av==='Expired'?'badge-red':'badge-gray'}">${c.av||'—'}</span></td>
+      <td>${wBadge}</td>
+      <td><span class="badge ${c.status==='Active'?'badge-green':c.status==='Under Repair'?'badge-amber':c.status==='Retired'?'badge-gray':'badge-red'}">${c.status||'Active'}</span></td>
+      <td><div style="display:flex;gap:6px">
+        <button class="btn btn-secondary btn-sm" onclick="openModalFor('computers','${c.id}')">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteItem('computers','${c.id}')">🗑️</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+function filterComputers(q){renderComputers(DB.computers.filter(c=>JSON.stringify(c).toLowerCase().includes(q.toLowerCase())))}
+function filterComputersByCompany(v2){renderComputers(v2?DB.computers.filter(c=>c.company===v2):DB.computers)}
+function filterComputersByStatus(s){renderComputers(s?DB.computers.filter(c=>c.status===s):DB.computers)}
+
+// ======== RENDER LOGS ========
+function renderLogs(data){
+  if(!data)data=DB.worklogs;
+  const now=new Date();
+  const thisMonth=now.getFullYear()+'-'+(now.getMonth()+1).toString().padStart(2,'0');
+  const thisMonthLogs=data.filter(x=>x.date&&x.date.startsWith(thisMonth));
+  document.getElementById('log-total').textContent=data.length;
+  document.getElementById('log-this-month').textContent=thisMonthLogs.length;
+  document.getElementById('log-hours').textContent=thisMonthLogs.reduce((a,b)=>a+(parseFloat(b.timeSpent)||0),0)+'h';
+  document.getElementById('log-virus').textContent=data.filter(x=>x.virus==='Yes').length;
+  
+  // Populate filters
+  const lmf=document.getElementById('log-month-filter');
+  if(lmf){
+    const months=[...new Set(data.map(x=>x.date?x.date.slice(0,7):null).filter(Boolean))].sort().reverse();
+    const cur=lmf.value;
+    lmf.innerHTML='<option value="">All Months</option>'+months.map(m=>`<option value="${m}">${m}</option>`).join('');
+    lmf.value=cur;
+  }
+  const lcf=document.getElementById('log-company-filter');
+  if(lcf){const cur=lcf.value;lcf.innerHTML='<option value="">All Companies</option>'+DB.companies.map(c=>`<option value="${c.name}">${c.name}</option>`).join('');lcf.value=cur}
+  
+  const sorted=[...data].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const tb=document.getElementById('logs-table');
+  if(!sorted.length){tb.innerHTML='<tr><td colspan="9"><div class="empty" style="padding:40px"><div class="empty-icon">🔧</div><div class="empty-text">No work logs found.</div></div></td></tr>';return}
+  tb.innerHTML=sorted.map(l=>`<tr>
+    <td><div class="td-main">${formatDate(l.date)}</div></td>
+    <td>${l.technician||'—'}</td>
+    <td>${l.company||'—'}</td>
+    <td>${l.pc||'—'}</td>
+    <td><div style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${l.work||''}">${l.work||'—'}</div><div style="font-size:11px;color:var(--text3)">${l.type||''}</div></td>
+    <td><span class="badge badge-blue">${l.timeSpent||1}h</span></td>
+    <td><span class="badge ${l.virus==='Yes'?'badge-red':'badge-gray'}">${l.virus==='Yes'?'Yes':'No'}</span></td>
+    <td><span class="badge ${l.backup==='Yes'?'badge-green':'badge-gray'}">${l.backup==='Yes'?'Yes':'No'}</span></td>
+    <td><div style="display:flex;gap:6px">
+      <button class="btn btn-secondary btn-sm" onclick="openModalFor('worklogs','${l.id}')">✏️</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteItem('worklogs','${l.id}')">🗑️</button>
+    </div></td>
+  </tr>`).join('');
+}
+function filterLogs(q){renderLogs(DB.worklogs.filter(x=>JSON.stringify(x).toLowerCase().includes(q.toLowerCase())))}
+function filterLogsByMonth(m){renderLogs(m?DB.worklogs.filter(x=>x.date&&x.date.startsWith(m)):DB.worklogs)}
+function filterLogsByCompany(c){renderLogs(c?DB.worklogs.filter(x=>x.company===c):DB.worklogs)}
+
+// ======== RENDER TECHNICIANS ========
+function renderTechnicians(){
+  const grid=document.getElementById('techs-grid');
+  if(!DB.technicians.length){
+    grid.innerHTML='<div class="card" style="text-align:center;padding:40px;grid-column:1/-1"><div class="empty-icon" style="font-size:48px;opacity:.3">👷</div><div style="color:var(--text3);margin-top:8px">No technicians yet. Click "Add Technician" to start.</div></div>';
+    return;
+  }
+  grid.innerHTML=DB.technicians.map(t=>{
+    const jobs=DB.worklogs.filter(x=>x.technician===t.name).length;
+    const initials=t.name.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+    const colors=['#3b82f6','#8b5cf6','#10b981','#f59e0b','#ef4444','#06b6d4'];
+    const color=colors[t.name.charCodeAt(0)%colors.length];
+    return `<div class="card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <div style="width:48px;height:48px;border-radius:12px;background:${color}22;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:${color}">${initials}</div>
+        <div><div style="font-weight:600;font-size:15px">${t.name}</div><div style="font-size:12px;color:var(--text3)">${t.role||'Technician'}</div></div>
+        <div style="margin-left:auto;display:flex;gap:6px">
+          <button class="btn btn-secondary btn-sm" onclick="openModalFor('technicians','${t.id}')">✏️</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteItem('technicians','${t.id}')">🗑️</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px">
+        <div style="padding:8px;background:var(--bg3);border-radius:8px"><div style="color:var(--text3)">Phone</div><div style="color:var(--text);font-weight:500;margin-top:2px">${t.phone||'—'}</div></div>
+        <div style="padding:8px;background:var(--bg3);border-radius:8px"><div style="color:var(--text3)">Jobs Done</div><div style="color:var(--blue);font-weight:700;font-size:18px;margin-top:2px">${jobs}</div></div>
+        <div style="padding:8px;background:var(--bg3);border-radius:8px;grid-column:1/-1"><div style="color:var(--text3)">Email</div><div style="color:var(--text);font-weight:500;margin-top:2px">${t.email||'—'}</div></div>
+        ${t.spec?`<div style="padding:8px;background:var(--bg3);border-radius:8px;grid-column:1/-1"><div style="color:var(--text3)">Specialization</div><div style="color:var(--text);font-weight:500;margin-top:2px">${t.spec}</div></div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ======== DASHBOARD ========
+let monthlyChart=null,statusChart=null;
+function renderDashboard(){
+  const now=new Date();
+  document.getElementById('current-date').textContent=now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('welcome-name').textContent=DB.settings.name||'Admin';
+  
+  const thisMonth=now.getFullYear()+'-'+(now.getMonth()+1).toString().padStart(2,'0');
+  const logsThisMonth=DB.worklogs.filter(x=>x.date&&x.date.startsWith(thisMonth));
+  
+  document.getElementById('dash-stats').innerHTML=`
+    <div class="stat-card blue"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="stat-icon blue">🏢</div></div><div class="stat-value">${DB.companies.length}</div><div class="stat-label">Total Companies</div></div>
+    <div class="stat-card cyan"><div class="stat-icon cyan">💻</div><div class="stat-value">${DB.computers.length}</div><div class="stat-label">Total Computers</div></div>
+    <div class="stat-card green"><div class="stat-icon green">📝</div><div class="stat-value">${logsThisMonth.length}</div><div class="stat-label">Jobs This Month</div></div>
+    <div class="stat-card purple"><div class="stat-icon purple">👷</div><div class="stat-value">${DB.technicians.length}</div><div class="stat-label">Technicians</div></div>
+    <div class="stat-card amber"><div class="stat-icon amber">⏱️</div><div class="stat-value">${logsThisMonth.reduce((a,b)=>a+(parseFloat(b.timeSpent)||0),0)}h</div><div class="stat-label">Hours This Month</div></div>
+    <div class="stat-card red"><div class="stat-icon red">🦠</div><div class="stat-value">${DB.worklogs.filter(x=>x.virus==='Yes').length}</div><div class="stat-label">Virus Removals</div></div>
+  `;
+  
+  // Activity
+  const recent=[...DB.worklogs].sort((a,b)=>new Date(b.createdAt||b.date)-new Date(a.createdAt||a.date)).slice(0,6);
+  const actEl=document.getElementById('dash-activity');
+  if(recent.length){
+    actEl.innerHTML=recent.map(l=>`<div class="activity-item">
+      <div class="activity-dot" style="background:var(--blue)"></div>
+      <div><div class="activity-text"><strong>${l.technician||'Technician'}</strong> serviced <strong>${l.company||'a company'}</strong> — ${l.work?.slice(0,50)||'Work done'}...</div>
+      <div class="activity-time">${formatDate(l.date)}</div></div>
+    </div>`).join('');
+  } else {
+    actEl.innerHTML='<div class="empty"><div class="empty-icon">📋</div><div class="empty-text">No recent activity</div></div>';
+  }
+  
+  // AMC Expiry
+  const amcEl=document.getElementById('dash-amc');
+  const expiring=DB.companies.filter(x=>x.amcEnd).map(x=>{
+    const days=Math.ceil((new Date(x.amcEnd)-now)/864e5);
+    return {...x,days};
+  }).filter(x=>x.days<60).sort((a,b)=>a.days-b.days).slice(0,5);
+  if(expiring.length){
+    amcEl.innerHTML=expiring.map(c=>`<div class="expiry-bar">
+      <div class="expiry-name">${c.name}</div>
+      <span class="badge ${c.days<0?'badge-red':c.days<30?'badge-amber':'badge-green'}">${c.days<0?'Expired':c.days+'d left'}</span>
+    </div>`).join('');
+  } else {
+    amcEl.innerHTML='<div class="empty"><div class="empty-icon">✅</div><div class="empty-text">No expiring AMCs soon</div></div>';
+  }
+  
+  // New PCs table
+  const newPCs=[...DB.computers].filter(x=>x.createdAt&&(now-new Date(x.createdAt))<30*864e5*1000).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,5);
+  const newEl=document.getElementById('dash-new-pcs');
+  if(newPCs.length){
+    newEl.innerHTML=`<table><thead><tr><th>Computer</th><th>Company</th><th>User</th><th>OS</th><th>Added</th></tr></thead><tbody>${
+      newPCs.map(c=>`<tr><td><span class="badge badge-new">NEW</span> <span class="td-main">${c.pcname}</span></td><td>${c.company||'—'}</td><td>${c.username||'—'}</td><td>${c.os||'—'}</td><td>${formatDate(c.createdAt?.slice(0,10))}</td></tr>`).join('')
+    }</tbody></table>`;
+  } else {
+    newEl.innerHTML='<div class="empty" style="padding:40px"><div class="empty-text">No new computers this month</div></div>';
+  }
+  
+  renderMonthlyChart();
+  renderStatusChart();
+}
+
+function renderMonthlyChart(){
+  const months=[];const now=new Date();
+  for(let i=5;i>=0;i--){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    months.push({label:d.toLocaleString('default',{month:'short'}),key:d.getFullYear()+'-'+(d.getMonth()+1).toString().padStart(2,'0')});
+  }
+  const data=months.map(m=>DB.worklogs.filter(x=>x.date&&x.date.startsWith(m.key)).length);
+  const canvas=document.getElementById('chart-monthly');
+  if(!canvas)return;
+  if(monthlyChart){monthlyChart.destroy();monthlyChart=null}
+  monthlyChart=new Chart(canvas,{
+    type:'bar',
+    data:{labels:months.map(m=>m.label),datasets:[{label:'Jobs',data,backgroundColor:'rgba(59,130,246,.7)',borderRadius:6,borderSkipped:false}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#64748b'}},x:{grid:{display:false},ticks:{color:'#64748b'}}}}
+  });
+}
+
+function renderStatusChart(){
+  const canvas=document.getElementById('chart-status');
+  if(!canvas)return;
+  if(statusChart){statusChart.destroy();statusChart=null}
+  const counts={Active:0,Inactive:0,'Under Repair':0,Retired:0};
+  DB.computers.forEach(c=>counts[c.status||'Active']=(counts[c.status||'Active']||0)+1);
+  if(!DB.computers.length){counts.Active=0}
+  statusChart=new Chart(canvas,{
+    type:'doughnut',
+    data:{labels:Object.keys(counts),datasets:[{data:Object.values(counts),backgroundColor:['rgba(16,185,129,.8)','rgba(239,68,68,.8)','rgba(245,158,11,.8)','rgba(100,116,139,.8)'],borderWidth:0,hoverOffset:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#94a3b8',padding:16,font:{size:12}}}}}
+  });
+}
+
+// ======== REPORTS ========
+let compChart=null,techChart=null;
+function renderReports(){
+  // Company chart
+  const cMap={};DB.worklogs.forEach(l=>{if(l.company)cMap[l.company]=(cMap[l.company]||0)+1});
+  const cLabels=Object.keys(cMap).slice(0,8);
+  const cData=cLabels.map(k=>cMap[k]);
+  const cc=document.getElementById('chart-company');
+  if(cc){if(compChart){compChart.destroy()}
+    compChart=new Chart(cc,{type:'bar',data:{labels:cLabels,datasets:[{data:cData,backgroundColor:'rgba(139,92,246,.7)',borderRadius:6}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#64748b'}},y:{grid:{display:false},ticks:{color:'#64748b'}}}}})}
+  
+  // Tech chart
+  const tMap={};DB.worklogs.forEach(l=>{if(l.technician)tMap[l.technician]=(tMap[l.technician]||0)+1});
+  const tLabels=Object.keys(tMap);
+  const tData=tLabels.map(k=>tMap[k]);
+  const tc=document.getElementById('chart-tech');
+  if(tc){if(techChart){techChart.destroy()}
+    techChart=new Chart(tc,{type:'bar',data:{labels:tLabels,datasets:[{data:tData,backgroundColor:'rgba(6,182,212,.7)',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#64748b'}},x:{grid:{display:false},ticks:{color:'#64748b'}}}}})}
+  
+  // AMC table
+  const now=new Date();
+  const amcData=DB.companies.filter(x=>x.amcEnd).map(x=>{const days=Math.ceil((new Date(x.amcEnd)-now)/864e5);return{...x,days}}).sort((a,b)=>a.days-b.days);
+  document.getElementById('amc-table').innerHTML=amcData.length?amcData.map(c=>`<tr>
+    <td class="td-main">${c.name}</td><td>${c.contact||'—'}</td><td>${formatDate(c.amcEnd)}</td>
+    <td>${c.days>0?c.days+' days':'Expired'}</td>
+    <td><span class="badge ${c.days<0?'badge-red':c.days<30?'badge-amber':'badge-green'}">${c.days<0?'Expired':c.days<30?'Expiring Soon':'Active'}</span></td>
+  </tr>`).join(''):'<tr><td colspan="5"><div class="empty" style="padding:20px">No AMC data</div></td></tr>';
+  
+  // Warranty table
+  const wData=DB.computers.filter(x=>x.warranty).map(x=>{const days=Math.ceil((new Date(x.warranty)-now)/864e5);return{...x,days}}).sort((a,b)=>a.days-b.days);
+  document.getElementById('warranty-table').innerHTML=wData.length?wData.map(c=>`<tr>
+    <td class="td-main">${c.pcname}</td><td>${c.company||'—'}</td><td>${formatDate(c.warranty)}</td>
+    <td>${c.days>0?c.days+' days':'Expired'}</td>
+    <td><span class="badge ${c.days<0?'badge-red':c.days<90?'badge-amber':'badge-green'}">${c.days<0?'Expired':c.days<90?'Expiring Soon':'Active'}</span></td>
+  </tr>`).join(''):'<tr><td colspan="5"><div class="empty" style="padding:20px">No warranty data</div></td></tr>';
+  
+  // Summary table
+  const allMonths=[...new Set(DB.worklogs.map(x=>x.date?x.date.slice(0,7):null).filter(Boolean))].sort().reverse();
+  const sumEl=document.getElementById('summary-table');
+  sumEl.innerHTML=allMonths.length?allMonths.map(m=>{
+    const logs=DB.worklogs.filter(x=>x.date&&x.date.startsWith(m));
+    const companies=[...new Set(logs.map(x=>x.company).filter(Boolean))].length;
+    const hours=logs.reduce((a,b)=>a+(parseFloat(b.timeSpent)||0),0);
+    const virus=logs.filter(x=>x.virus==='Yes').length;
+    const newPCs=DB.computers.filter(x=>x.createdAt&&x.createdAt.startsWith(m)).length;
+    return `<tr><td class="td-main">${m}</td><td>${logs.length}</td><td>${companies}</td><td>${hours}h</td><td>${virus}</td><td>${newPCs}</td></tr>`;
+  }).join(''):'<tr><td colspan="6"><div class="empty" style="padding:20px">No data yet</div></td></tr>';
+}
+
+// ======== NOTIFICATIONS ========
+function renderNotifications(){
+  const now=new Date();
+  const alerts=[];
+  
+  DB.companies.forEach(c=>{
+    if(!c.amcEnd)return;
+    const days=Math.ceil((new Date(c.amcEnd)-now)/864e5);
+    if(days<0) alerts.push({type:'urgent',icon:'🔴',title:`AMC Expired: ${c.name}`,desc:`AMC expired ${Math.abs(days)} days ago. Contact: ${c.contact||'N/A'} | ${c.phone||'N/A'}`});
+    else if(days<30) alerts.push({type:'warning',icon:'⚠️',title:`AMC Expiring Soon: ${c.name}`,desc:`AMC expires in ${days} days on ${formatDate(c.amcEnd)}`});
+  });
+  
+  DB.computers.forEach(c=>{
+    if(!c.warranty)return;
+    const days=Math.ceil((new Date(c.warranty)-now)/864e5);
+    if(days<0) alerts.push({type:'warning',icon:'💻',title:`Warranty Expired: ${c.pcname}`,desc:`Computer at ${c.company||'unknown'} — warranty expired ${Math.abs(days)} days ago`});
+    else if(days<60) alerts.push({type:'warning',icon:'⏳',title:`Warranty Expiring: ${c.pcname}`,desc:`Warranty expires in ${days} days at ${c.company||'unknown'}`});
+    
+    if(c.av==='Expired') alerts.push({type:'urgent',icon:'🦠',title:`Antivirus Expired: ${c.pcname}`,desc:`No antivirus protection at ${c.company||'unknown'} — ${c.username||'unassigned user'}`});
+    if(c.av==='Not Installed') alerts.push({type:'urgent',icon:'⚠️',title:`No Antivirus: ${c.pcname}`,desc:`Antivirus not installed on ${c.pcname} at ${c.company||'unknown'}`});
+  });
+  
+  const now7=[...DB.computers].filter(x=>x.createdAt&&(now-new Date(x.createdAt))<7*864e5*1000);
+  now7.forEach(c=>alerts.push({type:'info',icon:'✨',title:`New Computer Added: ${c.pcname}`,desc:`Added to ${c.company||'unknown'} — ${c.os||'OS unknown'} | ${c.ram||''} RAM`}));
+  
+  const el=document.getElementById('notifications-list');
+  if(!alerts.length){
+    el.innerHTML='<div class="card" style="text-align:center;padding:60px"><div style="font-size:48px;opacity:.3;margin-bottom:12px">✅</div><div style="color:var(--text3)">No alerts right now. Everything looks good!</div></div>';
+  } else {
+    el.innerHTML=alerts.map(a=>`<div class="notif-item ${a.type}">
+      <div class="notif-icon">${a.icon}</div>
+      <div><div class="notif-title">${a.title}</div><div class="notif-desc">${a.desc}</div></div>
+    </div>`).join('');
+  }
+  document.getElementById('notif-count').textContent=alerts.filter(a=>a.type==='urgent').length||'';
+}
+function updateNotifCount(){
+  const now=new Date();let count=0;
+  DB.companies.forEach(c=>{if(c.amcEnd&&Math.ceil((new Date(c.amcEnd)-now)/864e5)<0)count++});
+  DB.computers.forEach(c=>{if(c.av==='Expired'||c.av==='Not Installed')count++});
+  document.getElementById('notif-count').textContent=count||'';
+}
+
+// ======== DELETE ========
+function deleteItem(col,id){
+  if(!confirm('Delete this item? This cannot be undone.'))return;
+  DB[col]=DB[col].filter(x=>x.id!==id);
+  saveDB();
+  const renders={companies:renderCompanies,computers:renderComputers,worklogs:renderLogs,technicians:renderTechnicians};
+  if(renders[col])renders[col]();
+  toast('Deleted successfully');updateNotifCount();
+}
+
+// ======== SETTINGS ========
+function loadSettings(){
+  document.getElementById('set-company').value=DB.settings.company||'';
+  document.getElementById('set-name').value=DB.settings.name||'';
+  document.getElementById('set-phone').value=DB.settings.phone||'';
+  document.getElementById('set-email').value=DB.settings.email||'';
+}
+function saveSettings(){
+  DB.settings={
+    company:document.getElementById('set-company').value,
+    name:document.getElementById('set-name').value,
+    phone:document.getElementById('set-phone').value,
+    email:document.getElementById('set-email').value,
+  };
+  saveDB();
+  document.getElementById('sidebar-username').textContent=DB.settings.name||'Admin';
+  document.getElementById('welcome-name').textContent=DB.settings.name||'Admin';
+  toast('Settings saved!');
+}
+
+// ======== THEME ========
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark');
+}
+if(localStorage.getItem('theme')==='light')document.body.classList.add('light');
+
+// ======== EXPORTS ========
+function exportCSV(filename,headers,rows){
+  const csv=[headers.join(','),...rows.map(r=>r.map(x=>`"${(x||'').toString().replace(/"/g,'""')}"`).join(','))].join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download=filename;a.click();
+}
+function exportComputersCSV(){exportCSV('computers.csv',['Name','Company','User','Dept','Serial','OS','RAM','Storage','IP','MAC','Antivirus','Warranty','Status'],DB.computers.map(c=>[c.pcname,c.company,c.username,c.dept,c.serial,c.os,c.ram,c.storage,c.ip,c.mac,c.av,c.warranty,c.status]))}
+function exportLogsCSV(){exportCSV('worklogs.csv',['Date','Technician','Company','PC','Work','Type','Hours','Virus','Backup'],DB.worklogs.map(l=>[l.date,l.technician,l.company,l.pc,l.work,l.type,l.timeSpent,l.virus,l.backup]))}
+function exportAMCReport(){const now=new Date();exportCSV('amc_report.csv',['Company','Contact','Phone','Email','AMC End','Days Left'],DB.companies.filter(x=>x.amcEnd).map(c=>[c.name,c.contact,c.phone,c.email,c.amcEnd,Math.ceil((new Date(c.amcEnd)-now)/864e5)]))}
+function exportWarrantyReport(){const now=new Date();exportCSV('warranty_report.csv',['Computer','Company','User','Serial','Warranty End','Days Left'],DB.computers.filter(x=>x.warranty).map(c=>[c.pcname,c.company,c.username,c.serial,c.warranty,Math.ceil((new Date(c.warranty)-now)/864e5)]))}
+function exportSummaryCSV(){
+  const months=[...new Set(DB.worklogs.map(x=>x.date?x.date.slice(0,7):null).filter(Boolean))].sort().reverse();
+  exportCSV('summary.csv',['Month','Jobs','Companies','Hours','Virus Removals','New PCs'],months.map(m=>{
+    const logs=DB.worklogs.filter(x=>x.date&&x.date.startsWith(m));
+    return[m,logs.length,[...new Set(logs.map(x=>x.company).filter(Boolean))].length,logs.reduce((a,b)=>a+(parseFloat(b.timeSpent)||0),0),logs.filter(x=>x.virus==='Yes').length,DB.computers.filter(x=>x.createdAt&&x.createdAt.startsWith(m)).length];
+  }));
+}
+function exportAllData(){
+  const data=JSON.stringify(DB,null,2);
+  const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);a.download='techtrack_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  toast('Data exported!');
+}
+function importData(){document.getElementById('import-file').click()}
+function handleImport(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(confirm('This will replace ALL your current data. Are you sure?')){
+        DB={...DB,...data};saveDB();
+        navigate('dashboard');toast('Data imported successfully!');
+      }
+    }catch(err){toast('Invalid file format','error')}
+  };
+  reader.readAsText(file);
+}
+function clearAllData(){if(confirm('Delete ALL data? This cannot be undone!')){DB={companies:[],computers:[],worklogs:[],technicians:[],settings:DB.settings};saveDB();navigate('dashboard');toast('All data cleared','warning')}}
+
+function generateFullReport(){
+  const w=window.open('','_blank');
+  const now=new Date();
+  w.document.write(`<!DOCTYPE html><html><head><title>Full IT Report — ${now.toLocaleDateString()}</title>
+  <style>body{font-family:Arial,sans-serif;margin:20px;color:#333}h1{color:#1d4ed8}h2{color:#374151;border-bottom:2px solid #e5e7eb;padding-bottom:8px}table{width:100%;border-collapse:collapse;margin-bottom:24px}th,td{border:1px solid #e5e7eb;padding:8px 12px;text-align:left}th{background:#f9fafb;font-weight:600}tr:nth-child(even){background:#f9fafb}.stat{display:inline-block;background:#eff6ff;border-radius:8px;padding:12px 20px;margin:8px;text-align:center}.stat-val{font-size:24px;font-weight:700;color:#1d4ed8}.stat-lab{font-size:12px;color:#6b7280}</style>
+  </head><body>
+  <h1>📊 IT Management Report</h1>
+  <p>Generated: ${now.toLocaleString()} | Company: ${DB.settings.company||'Shibaam Computer IT Tracker'} | Admin: ${DB.settings.name||'Administrator'}</p>
+  <div class="stat"><div class="stat-val">${DB.companies.length}</div><div class="stat-lab">Companies</div></div>
+  <div class="stat"><div class="stat-val">${DB.computers.length}</div><div class="stat-lab">Computers</div></div>
+  <div class="stat"><div class="stat-val">${DB.worklogs.length}</div><div class="stat-lab">Work Logs</div></div>
+  <div class="stat"><div class="stat-val">${DB.technicians.length}</div><div class="stat-lab">Technicians</div></div>
+  <h2>Companies</h2><table><tr><th>Company</th><th>Contact</th><th>Phone</th><th>Email</th><th>PCs</th><th>AMC End</th><th>Status</th></tr>${DB.companies.map(c=>`<tr><td>${c.name}</td><td>${c.contact||''}</td><td>${c.phone||''}</td><td>${c.email||''}</td><td>${c.pcs||0}</td><td>${c.amcEnd||''}</td><td>${c.status||''}</td></tr>`).join('')}</table>
+  <h2>Computer Inventory</h2><table><tr><th>Name</th><th>Company</th><th>User</th><th>OS</th><th>RAM</th><th>IP</th><th>Antivirus</th><th>Warranty</th><th>Status</th></tr>${DB.computers.map(c=>`<tr><td>${c.pcname}</td><td>${c.company||''}</td><td>${c.username||''}</td><td>${c.os||''}</td><td>${c.ram||''}</td><td>${c.ip||''}</td><td>${c.av||''}</td><td>${c.warranty||''}</td><td>${c.status||''}</td></tr>`).join('')}</table>
+  <h2>Work Logs</h2><table><tr><th>Date</th><th>Tech</th><th>Company</th><th>PC</th><th>Work</th><th>Type</th><th>Hours</th></tr>${[...DB.worklogs].sort((a,b)=>new Date(b.date)-new Date(a.date)).map(l=>`<tr><td>${l.date}</td><td>${l.technician||''}</td><td>${l.company||''}</td><td>${l.pc||''}</td><td>${l.work||''}</td><td>${l.type||''}</td><td>${l.timeSpent||''}</td></tr>`).join('')}</table>
+  <script>window.print()<\/script></body></html>`);
+}
+
+// ======== UTILS ========
+function formatDate(d){
+  if(!d)return'—';
+  try{return new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}catch{return d}
+}
+
+// ======== INIT ========
+navigate('dashboard');
+updateNotifCount();
+document.getElementById('sidebar-username').textContent=DB.settings.name||'Admin';
+</script>
+</body>
+</html>
